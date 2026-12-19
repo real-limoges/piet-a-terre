@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Piet-a-Terre</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #e4dfd2;
+        color: #141414;
+        font: 17px/1.4 "Libre Franklin", system-ui, sans-serif;
+      }
+      b {
+        font-weight: 600;
+      }
+      svg {
+        display: block;
+        height: 80vh;
+        max-width: 90vw;
+        cursor: pointer;
+      }
+      p {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg
+        id="painting"
+        viewBox="0 0 1 1.25"
+        role="img"
+        aria-label="A random Mondrian painting"
+      ></svg>
+      <p id="caption"></p>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if ! command -v just > /dev/null; then
+   echo "pre-push: needs just (brew install just)" >&2
+   exit 1
+fi
+
+exec just pre-push

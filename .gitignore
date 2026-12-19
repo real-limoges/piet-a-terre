@@ -1,0 +1,12 @@
+
+# docs/ is private: decisions, audits, deliverables, notes, state.yaml, html
+docs/*
+
+# except reference/: external sources and architecture diagrams
+!docs/reference/
+
+# the papers themselves aren't ours to redistribute; `just papers` fetches them
+docs/reference/external/*.pdf
+
+/target
+/web/pkg

@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("LibreFranklin-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("LibreFranklin-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
