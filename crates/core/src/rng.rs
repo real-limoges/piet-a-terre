@@ -1,5 +1,5 @@
 use rand_chacha::ChaCha8Rng;
-use rand_core::{RngCore, SeedableRng};
+use rand_core::{Rng, SeedableRng};
 
 pub struct Stream(ChaCha8Rng);
 
