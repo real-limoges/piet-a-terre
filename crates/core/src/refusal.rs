@@ -6,6 +6,7 @@ pub enum Refusal {
     EmptyInterval { lower: f64, upper: f64 },
     NoSides,
     NegativeBudget(f64),
+    TooManyBlocks { expected: f64, limit: f64 },
 }
 
 impl fmt::Display for Refusal {
@@ -17,6 +18,10 @@ impl fmt::Display for Refusal {
             }
             Refusal::NoSides => write!(f, "a box needs at least one side"),
             Refusal::NegativeBudget(budget) => write!(f, "the budget {budget} is negative"),
+            Refusal::TooManyBlocks { expected, limit } => write!(
+                f,
+                "this budget and box would make about {expected} blocks, over the limit of {limit}"
+            ),
         }
     }
 }
