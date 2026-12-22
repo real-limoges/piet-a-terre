@@ -76,3 +76,43 @@ fn a_bad_budget_is_refused() {
         Err(Refusal::NotFinite)
     );
 }
+
+fn square(side: f64) -> Bounds {
+    Bounds::new(vec![
+        Interval::new(0.0, side).unwrap(),
+        Interval::new(0.0, side).unwrap(),
+    ])
+    .unwrap()
+}
+
+#[test]
+fn a_huge_painting_is_refused() {
+    let refusal = Mondrian::sample(square(1000.0), 1e4, &mut Stream::new(2026));
+    assert!(
+        matches!(refusal, Err(Refusal::TooManyBlocks { .. })),
+        "{refusal:?}"
+    );
+}
+
+#[test]
+fn the_block_limit_is_on_the_expected_count() {
+    let mut stream = Stream::new(2026);
+    assert!(Mondrian::sample(square(1.0), 99.0, &mut stream).is_ok());
+    assert_eq!(
+        Mondrian::sample(square(1.0), 100.0, &mut stream),
+        Err(Refusal::TooManyBlocks {
+            expected: 101.0 * 101.0,
+            limit: Mondrian::BLOCK_LIMIT
+        })
+    );
+}
+
+#[test]
+fn a_painting_at_the_limit_stays_near_its_expected_count() {
+    for seed in 0..5 {
+        let mondrian = Mondrian::sample(square(1.0), 99.0, &mut Stream::new(seed)).unwrap();
+        let blocks = mondrian.leaves().len();
+        assert!(blocks < 4 * 10_000, "seed {seed}: {blocks} blocks");
+        assert_eq!(blocks, mondrian.lines().len() + 1);
+    }
+}

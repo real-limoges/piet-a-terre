@@ -23,14 +23,26 @@ if (Math.abs(area - 1.25) > 1e-9) {
     failures.push(`cells cover ${area}, not 1.25`);
 }
 
-let refused = false;
-try {
-    new Painting(2026, 1, 1.25, -1);
-} catch (error) {
-    refused = error instanceof Error;
+function refuses(make) {
+    try {
+        make();
+    } catch (error) {
+        return error instanceof Error;
+    }
+    return false;
 }
-if (!refused) {
+
+if (!refuses(() => new Painting(2026, 1, 1.25, -1))) {
     failures.push("a negative budget was not refused with an Error");
+}
+if (!refuses(() => new Painting(1, 1000, 1000, 1e4))) {
+    failures.push("a huge painting was not refused with an Error");
+}
+if (!refuses(() => new Painting(2026, Infinity, 1.25, 4))) {
+    failures.push("an infinite width was not refused with an Error");
+}
+if (!refuses(() => new Painting(2026, 1, 0, 4))) {
+    failures.push("a zero height was not refused with an Error");
 }
 
 if (failures.length > 0) {
